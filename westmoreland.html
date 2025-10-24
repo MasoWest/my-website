@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <!-- Head: metadata (charset, viewport), page title, favicon, and styles -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Up and coming html coding Acolyte! - San Joaquin Valley Town Hall</title>
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <!-- Styles: shared site CSS plus small-page tweaks (nav, dropdown, responsive rules) -->
+  <style>
+    /* Nav/toolbar tweaks */
+    nav{
+      margin-top:1.25rem; /* increase spacing below the page title */
+      display:flex;
+      justify-content:center;
+    }
+
+    /* dropdown / submenu for Speakers */
+    .dropdown{ position: relative; } /* keep parent positioned so submenu is relative to it */
+    .drop-btn{
+      background:transparent;
+      border:0;
+      padding:.6rem .9rem;
+      font-size:1rem;
+      color:var(--accent);
+      border-radius:6px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    /* add a down triangle after the Speakers button; switch to up when expanded */
+    .drop-btn::after{
+      content: " ▾";
+      margin-left:.35rem;
+      font-size:0.85em;
+      display:inline-block;
+      transition:transform .15s ease;
+    }
+    .drop-btn[aria-expanded="true"]::after{
+      content: " ▴";
+    }
+    .drop-btn[aria-expanded="true"],
+    .drop-btn.active{ background:var(--accent); color:#fff; }
+    .submenu{
+      display:none;
+      position:absolute;
+      top:calc(100% + 0.5rem); /* positioned relative to .dropdown parent */
+      left:0;
+      background:var(--card);
+      box-shadow:var(--shadow);
+      border-radius:6px;
+      padding:.4rem;
+      min-width:160px;
+      z-index:20;
+      border:1px solid #eef2f7; /* light 1px border to match site accents */
+    }
+    .submenu a,
+    .submenu button{
+      display:block;
+      width:100%;
+      text-align:left;
+      padding:.5rem .6rem;
+      background:transparent;
+      border:0;
+      color:var(--accent);
+      text-decoration:none;
+      border-radius:4px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .submenu a:hover,
+    .submenu button:hover{ background:rgba(11,99,198,0.06); }
+    /* show submenu on hover, when open, or when focused (keyboard access) */
+    .dropdown:hover > .submenu,
+    .dropdown.open > .submenu,
+    .dropdown:focus-within > .submenu,
+    .drop-btn:focus + .submenu { display:block; }
+    @media (max-width:520px){
+      .submenu{ position:static; box-shadow:none; padding:0; min-width:0; }
+      .submenu a,
+      .submenu button{ padding:.75rem 1rem; text-align:center; border-radius:0; }
+    }
+
+    .nav-list a{
+      display:inline-block;
+      padding:.6rem .9rem;
+      font-size:1rem; /* larger navbar link text */
+      color:var(--accent);
+      text-decoration:none;
+      border-radius:6px;
+      font-weight:600;
+    }
+
+    .nav-list a[aria-current="page"],
+    .nav-list a.active{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    /* responsive nav toggle (small screens) */
+    .nav-toggle { display:none; }
+    .nav-toggle-label{
+      display:none;
+      cursor:pointer;
+      font-size:1.4rem;
+      color:var(--accent);
+      background:transparent;
+      border-radius:6px;
+      padding:.25rem .4rem;
+      line-height:1;
+    }
+    .nav-toggle-label::before{ content:"\2630"; }
+    .nav-toggle:checked + .nav-toggle-label::before{ content:"\00d7"; }
+    @media (max-width:520px){
+      .nav-toggle{ display:block; position:relative; }
+      .nav-toggle-label{ display:inline-block; }
+      header{ padding:0 .25rem; display:flex; flex-direction:column; align-items:center; }
+      nav{ width:100%; margin-top:0.5rem; }
+      .nav-list{ display:none; flex-direction:column; gap:0; width:100%; padding:0; margin:0; }
+      .nav-list li{ width:100%; }
+      .nav-list a{ display:block; padding:.75rem 1rem; font-size:.95rem; text-align:center; width:100%; }
+      .nav-toggle:checked ~ nav .nav-list{ display:flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <!-- Header: site branding (logo + h1), short lead, and main navigation -->
+    <header role="banner">
+      <!-- Logo image -->
+      <img src="images/logo.gif" alt="San Joaquin Valley Town Hall logo" style="height:64px;display:block;margin:0 auto 0.5rem;">
+      <!-- Page title (h1) and optional lead paragraph -->
+      <h1>San Joaquin Valley Town Hall</h1>
+      <p class="lead">Bringing cutting-edge speakers to the valley</p>
+      <!-- Nav toggle (for small screens) and primary nav with Speakers dropdown -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation"></label>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <button class="drop-btn" aria-haspopup="true" aria-expanded="false">Speakers</button>
+            <ul class="submenu" role="menu" aria-label="Speakers submenu">
+              <li role="none"><a role="menuitem" href="sampson.html">Sampson</a></li>
+              <li role="none"><a role="menuitem" href="westmoreland.html">Westmoreland</a></li>
+              <li role="none"><button role="menuitem" class="no-target" aria-disabled="false">Coming Soon</button></li>
+            </ul>
+          </li>
+          <li><a href="#tickets">Get Tickets</a></li>
+          <li><a href="#member">Become a Member</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main: article content about the speaker and supporting sidebar -->
+    <main>
+      <section class="content" aria-labelledby="main-title">
+        <!-- Article heading and speaker image -->
+        <h2 id="main-title">Up and coming html coding Acolyte!</h2>
+        <img src="images/westmoreland.jpg" alt="westmoreland" style="max-width:100%;height:auto;border-radius:6px;margin:0.75rem 0;">
+
+        <!-- Biographical and event content for Scott Sampson -->
+        <p>Come to the Saroyan, armed with your best listening ears, when student Mason Westmoreland steps to the plate.</p>
+
+        <h3>About Mason Westmoreland</h3>
+        <p>Mason Westmoreland is a American-born business student currently enrolled at Catawba College.</p>
+
+        <p>Over the course of his education, Mason has gathered experience in accounting, mathematics, biology and information systems. He would like to share on those topics!</p>
+
+        <p>In addition to his coding studies, Mason has completed statistical projects and is on his way to getting his Bachelors.</p>
+      </section>
+
+      <aside class="sidebar">
+        <!-- Sidebar cards: lecture notes, schedule, and contact info -->
+        <div class="card">
+          <h3>Lecture Notes</h3>
+          <h4>Event change for November</h4>
+          <p>SJV Town Hall is pleased to announce the addition of award-winning author Andrew Ross Sorkin. The appearance of previously scheduled speaker, Greg Mortenson, has been postponed.</p>
+        </div>
+
+        <div class="card">
+          <h3>Day, time, and location</h3>
+          <p>All 30 minute lectures are on the second Wednesday of the month beginning at 12:30 a.m. at William Saroyan Theatre, 700 M Street, Fresno, CA.</p>
+        </div>
+
+        <div class="card">
+          <h4>Contact</h4>
+          <p style="margin:.25rem 0">info@sjvtownhall.org</p>
+          <p style="margin:.25rem 0">(555) 123-4567</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer: dynamic copyright year -->
+    <footer>
+      © <span id="year"></span> San Joaquin Valley Town Hall — All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Scripts: footer year + dropdown toggle and outside-click handler -->
+  <script>
+    // ensure footer year is dynamic (no hardcoded 2023)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // dropdown toggle behavior for Speakers submenu
+    (function(){
+      const dropBtns = document.querySelectorAll('.drop-btn');
+      dropBtns.forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const li = btn.closest('.dropdown');
+          const isOpen = li.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      // close dropdown when clicking outside
+      document.addEventListener('click', (e)=>{
+        if (!e.target.closest('.dropdown')){
+          document.querySelectorAll('.dropdown.open').forEach(d=>{
+            d.classList.remove('open');
+            const b = d.querySelector('.drop-btn');
+            if(b) b.setAttribute('aria-expanded','false');
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
